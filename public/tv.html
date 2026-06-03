@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RoundVision TV</title>
+    <link rel="stylesheet" href="/css/tv.css" />
+</head>
+
+<body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <div class="noise"></div>
+
+    <div id="flashScreen" class="flash-screen"></div>
+
+    <div id="soundUnlock" class="sound-unlock">
+        <div>
+            <strong>🔊 Ativar som</strong>
+            <span>Clique uma vez na tela para liberar os efeitos sonoros</span>
+        </div>
+    </div>
+
+    <main class="tv">
+
+        <section id="idleScreen" class="screen active">
+            <div class="idle-center">
+                <div class="logo-mark">RV</div>
+                <h1>RoundVision</h1>
+                <p>Aguardando nova partida...</p>
+
+                <div class="status-pill">
+                    <span class="dot"></span>
+                    Monitorando uploads de demos
+                </div>
+            </div>
+        </section>
+
+        <section id="loadingScreen" class="screen">
+            <div class="loading-card">
+                <div class="ring"></div>
+                <h2 id="loadingTitle">Nova partida detectada</h2>
+                <p id="loadingMessage">Capturando dados da demo...</p>
+
+                <div class="steps">
+                    <div id="stepUpload" class="step active">Upload</div>
+                    <div id="stepParser" class="step">Parser</div>
+                    <div id="stepStats" class="step">Estatísticas</div>
+                    <div id="stepSave" class="step">Banco</div>
+                </div>
+
+                <div class="bar">
+                    <div id="barFill"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="countdownScreen" class="screen dark">
+            <div class="count-text">Resumo da partida em</div>
+            <div id="countNumber" class="count-number">5</div>
+        </section>
+
+        <section id="mvpRevealScreen" class="screen reveal-screen">
+            <div class="reveal-bg-glow"></div>
+
+            <div class="reveal-content">
+                <div class="reveal-kicker">MELHOR JOGADOR DA PARTIDA</div>
+
+                <div class="reveal-avatar-wrap">
+                    <div id="revealMvpAvatar" class="reveal-avatar">?</div>
+                </div>
+
+                <h1 id="revealMvpName" class="reveal-name">-</h1>
+
+                <div class="reveal-subtitle">
+                    Destaque absoluto da partida
+                </div>
+
+                <div class="reveal-stats">
+                    <div class="reveal-stat" id="revealStatKills">
+                        <span>Kills</span>
+                        <strong id="revealKills">-</strong>
+                    </div>
+
+                    <div class="reveal-stat" id="revealStatKd">
+                        <span>K/D</span>
+                        <strong id="revealKd">-</strong>
+                    </div>
+
+                    <div class="reveal-stat" id="revealStatAdr">
+                        <span>ADR</span>
+                        <strong id="revealAdr">-</strong>
+                    </div>
+
+                    <div class="reveal-stat" id="revealStatRating">
+                        <span>Rating</span>
+                        <strong id="revealRating">-</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="highlightsScreen" class="screen highlights-screen">
+            <video id="highlightThemeVideo" class="highlight-theme-video" autoplay muted loop playsinline>
+                <source src="/videos/highlight-theme.mp4" type="video/mp4">
+            </video>
+            <div class="highlights-bg"></div>
+
+            <div class="highlights-content">
+                <div class="highlights-header">
+                    <span class="label">RoundVision Highlights</span>
+                    <h1>Melhores jogadas da partida</h1>
+                    <p>Impactos reais por round, multi-kills, HS, clutch e destaques</p>
+                </div>
+
+                <div id="highlightStage" class="highlight-stage">
+                    <article id="highlightMain" class="highlight-main">
+                        <div id="highlightMainRank" class="highlight-rank">TOP 1</div>
+
+                        <div class="highlight-player">
+                            <div id="highlightMainAvatar" class="highlight-avatar">?</div>
+
+                            <div>
+                                <span id="highlightMainTag" class="highlight-tag">Maior impacto</span>
+                                <h2 id="highlightMainName">-</h2>
+                                <p id="highlightMainDesc" class="highlight-main-desc">-</p>
+                            </div>
+                        </div>
+
+                        <div class="highlight-main-stats">
+                            <div>
+                                <span>Round</span>
+                                <strong id="highlightMainRound">-</strong>
+                            </div>
+
+                            <div>
+                                <span>Arma</span>
+                                <strong id="highlightMainWeapon">-</strong>
+                            </div>
+
+                            <div>
+                                <span>Pontos</span>
+                                <strong id="highlightMainPoints">-</strong>
+                            </div>
+                        </div>
+                    </article>
+
+                    <div class="highlight-list">
+                        <article id="highlightCard2" class="highlight-card">
+                            <span id="highlightPos2" class="highlight-position">TOP 2</span>
+                            <h3 id="highlightName2">-</h3>
+                            <p id="highlightDesc2">-</p>
+                            <strong id="highlightValue2">-</strong>
+                        </article>
+
+                        <article id="highlightCard3" class="highlight-card">
+                            <span id="highlightPos3" class="highlight-position">TOP 3</span>
+                            <h3 id="highlightName3">-</h3>
+                            <p id="highlightDesc3">-</p>
+                            <strong id="highlightValue3">-</strong>
+                        </article>
+
+                        <article id="highlightCard4" class="highlight-card">
+                            <span id="highlightPos4" class="highlight-position">HEADSHOT</span>
+                            <h3 id="highlightName4">-</h3>
+                            <p id="highlightDesc4">Melhor precisão</p>
+                            <strong id="highlightValue4">-</strong>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="resultScreen" class="screen result">
+            <div class="result-layout">
+
+                <header class="result-top fade-down item-delay-1">
+                    <div>
+                        <span class="label">Resumo da partida</span>
+                        <h1 id="matchTitle">Partida finalizada</h1>
+                        <p id="mapText">Mapa: -</p>
+                    </div>
+
+                    <div class="score">
+                        <span>Placar</span>
+                        <strong id="scoreText">CT 0 x 0 TR</strong>
+                    </div>
+                </header>
+
+                <section class="mvp-area fade-down item-delay-2">
+                    <div class="mvp-box">
+                        <div class="mvp-left">
+                            <div class="mvp-avatar-wrap">
+                                <div id="mvpAvatar" class="mvp-avatar avatar-fallback">?</div>
+                            </div>
+
+                            <div class="mvp-title">
+                                <span class="mvp-kicker">🏆 Melhor jogador</span>
+                                <h2 id="mvpName">-</h2>
+                            </div>
+                        </div>
+
+                        <div class="mvp-stats">
+                            <div>
+                                <span>Kills</span>
+                                <strong id="mvpKills">-</strong>
+                            </div>
+
+                            <div>
+                                <span>K/D</span>
+                                <strong id="mvpKd">-</strong>
+                            </div>
+
+                            <div>
+                                <span>ADR</span>
+                                <strong id="mvpAdr">-</strong>
+                            </div>
+
+                            <div>
+                                <span>Rating</span>
+                                <strong id="mvpRating">-</strong>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="awards">
+                    <article class="award fade-down item-delay-3">
+                        <span>🎯</span>
+                        <p>Melhor aproveitamento</p>
+                        <h3 id="bestAccuracyName">-</h3>
+                        <strong id="bestAccuracyValue">-</strong>
+                    </article>
+
+                    <article class="award fade-down item-delay-4">
+                        <span>💀</span>
+                        <p>Mais kills</p>
+                        <h3 id="mostKillsName">-</h3>
+                        <strong id="mostKillsValue">-</strong>
+                    </article>
+
+                    <article class="award danger fade-down item-delay-5">
+                        <span>☠️</span>
+                        <p>Morreu mais vezes</p>
+                        <h3 id="mostDeathsName">-</h3>
+                        <strong id="mostDeathsValue">-</strong>
+                    </article>
+
+                    <article class="award fade-down item-delay-6">
+                        <span>🔫</span>
+                        <p>Atirou mais vezes</p>
+                        <h3 id="mostShotsName">-</h3>
+                        <strong id="mostShotsValue">-</strong>
+                    </article>
+                </section>
+
+                <section class="players-section fade-down item-delay-7">
+                    <div class="players-header">
+                        <div>
+                            <span class="label small">Jogadores da partida</span>
+                            <h2>Scoreboard completo</h2>
+                        </div>
+
+                        <div id="playersCount" class="players-count">0 jogadores</div>
+                    </div>
+
+                    <div id="playersList" class="players-list"></div>
+                </section>
+
+                <footer class="footer fade-down item-delay-8">
+                    <span id="roundsText">Rounds: -</span>
+                    <span id="updatedText">Atualizado agora</span>
+                </footer>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/tv.js"></script>
+</body>
+
+</html>
